@@ -40,16 +40,22 @@ html = """
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #243749;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #0f1419;
             min-height: 100vh;
             width: 100vw;
             overflow-x: hidden;
             overflow-y: auto;
             position: relative;
-            background: radial-gradient(circle at top left, rgba(225, 238, 255, 0.9), transparent 20%),
-                        radial-gradient(circle at bottom right, rgba(214, 234, 255, 0.92), transparent 22%),
-                        linear-gradient(180deg, #f7fbff 0%, #e6eff9 45%, #dbe7f5 100%);
+            background: linear-gradient(45deg, #0a1428 0%, #00d4ff 25%, #ff006e 50%, #00d4ff 75%, #0a1428 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 25s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         body::before {
@@ -58,11 +64,9 @@ html = """
             inset: 0;
             pointer-events: none;
             background:
-                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.48) 0%, transparent 24%),
-                radial-gradient(circle at 82% 18%, rgba(173, 217, 255, 0.32) 0%, transparent 24%),
-                linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 30px),
-                linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 30px);
-            opacity: 0.95;
+                radial-gradient(circle at 15% 18%, rgba(0, 212, 255, 0.35) 0%, transparent 35%),
+                radial-gradient(circle at 85% 15%, rgba(255, 0, 110, 0.25) 0%, transparent 30%);
+            opacity: 1;
             z-index: -2;
         }
 
@@ -82,11 +86,11 @@ html = """
 
         .form-panel,
         .results-panel {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(110, 141, 182, 0.22);
-            border-radius: 28px;
-            box-shadow: 0 28px 80px rgba(76, 102, 141, 0.12);
+            background: rgba(255, 255, 255, 0.99);
+            backdrop-filter: blur(80px);
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 50px;
+            box-shadow: 0 60px 200px rgba(0, 212, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 100px rgba(0, 212, 255, 0.2), 0 0 50px rgba(255, 0, 110, 0.15);
             overflow: hidden;
             position: relative;
         }
@@ -103,39 +107,52 @@ html = """
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at top right, rgba(148, 183, 231, 0.15), transparent 30%),
-                        radial-gradient(circle at bottom left, rgba(226, 241, 255, 0.24), transparent 18%);
+            background: radial-gradient(circle at top right, rgba(102, 126, 234, 0.08), transparent 30%),
+                        radial-gradient(circle at bottom left, rgba(240, 147, 251, 0.08), transparent 25%);
             pointer-events: none;
-            opacity: 0.9;
+            opacity: 1;
         }
 
         h1 {
-            font-size: 3rem;
-            font-weight: 900;
+            font-size: 4.2rem;
+            font-weight: 950;
             text-align: center;
-            margin-bottom: 10px;
-            color: #1f3652;
-            padding-top: 24px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 50%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding-top: 40px;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 30px rgba(0, 212, 255, 0.3);
         }
 
         .subtitle {
             text-align: center;
-            color: #4f6b8a;
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 16px;
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
         }
 
         .badge {
             text-align: center;
             display: inline-block;
-            margin: 0 auto 24px;
-            padding: 10px 18px;
-            color: #1d3b5f;
-            background: rgba(83, 138, 215, 0.14);
+            margin: 0 auto 40px;
+            padding: 16px 32px;
+            color: #fff;
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 100%);
             border-radius: 999px;
-            border: 1px solid rgba(83, 138, 215, 0.22);
-            font-weight: 700;
+            border: 2px solid rgba(0, 212, 255, 0.6);
+            font-weight: 900;
+            font-size: 1.15em;
+            letter-spacing: 2px;
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.4), inset 0 1px 20px rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
         }
 
         form {
@@ -143,18 +160,21 @@ html = """
         }
 
         .form-section {
-            margin-bottom: 30px;
-            padding: 26px;
-            background: rgba(231, 241, 252, 0.9);
-            border-radius: 22px;
-            border-left: 4px solid rgba(83, 138, 215, 0.82);
+            margin-bottom: 36px;
+            padding: 36px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 110, 0.08));
+            border-radius: 32px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-left: 6px solid #00d4ff;
+            box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.15), 0 0 30px rgba(0, 212, 255, 0.08);
         }
 
         .form-section h3 {
-            color: #1e3a5a;
-            margin-bottom: 20px;
-            font-size: 1.45em;
-            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 24px;
+            font-size: 1.65em;
+            font-weight: 800;
+            letter-spacing: 0.5px;
         }
 
         .form-grid {
@@ -169,48 +189,57 @@ html = """
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #3d506a;
-            font-size: 1.05em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #00d4ff;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
         }
 
         input[type="text"], input[type="password"] {
             width: 100%;
-            padding: 14px 16px;
-            border: 1px solid rgba(115, 141, 171, 0.32);
-            border-radius: 14px;
-            font-size: 1em;
-            background: #f5f9ff;
-            color: #233a55;
-            transition: all 0.25s ease;
+            padding: 18px 24px;
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 18px;
+            font-size: 1.05em;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(255, 0, 110, 0.03));
+            color: #0f1419;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
         }
 
         input[type="text"]:focus, input[type="password"]:focus {
             outline: none;
-            border-color: rgba(72, 113, 195, 0.9);
-            box-shadow: 0 0 18px rgba(72, 113, 195, 0.12);
+            border-color: #00d4ff;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6), inset 0 0 20px rgba(0, 212, 255, 0.12);
             background: #ffffff;
+            transform: translateY(-2px);
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #4b81e2, #68b8ff);
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 50%, #00d4ff 100%);
             color: #ffffff;
-            padding: 18px 34px;
-            border: none;
-            border-radius: 16px;
-            font-size: 1.05em;
-            font-weight: 800;
+            padding: 22px 48px;
+            border: 2px solid rgba(0, 212, 255, 0.6);
+            border-radius: 20px;
+            font-size: 1.2em;
+            font-weight: 950;
             cursor: pointer;
             width: 100%;
-            margin-top: 10px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 14px 30px rgba(74, 126, 213, 0.2);
+            margin-top: 16px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 30px 70px rgba(0, 212, 255, 0.5), inset 0 1px 20px rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .submit-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 40px 90px rgba(0, 212, 255, 0.7), 0 0 40px rgba(255, 0, 110, 0.4), inset 0 1px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .submit-btn:active {
             transform: translateY(-2px);
-            box-shadow: 0 18px 34px rgba(74, 126, 213, 0.28);
         }
 
         .results {
@@ -218,71 +247,132 @@ html = """
         }
 
         .results h2 {
-            color: #1f3956;
+            color: #00d4ff;
             text-align: center;
-            margin-bottom: 24px;
-            font-size: 2.05em;
+            margin-bottom: 32px;
+            font-size: 2.5em;
+            font-weight: 950;
+            letter-spacing: -1px;
         }
 
         .user-info {
-            background: rgba(226, 238, 252, 0.95);
-            padding: 20px;
-            border-radius: 18px;
-            margin-bottom: 28px;
-            border-left: 4px solid rgba(74, 115, 197, 0.9);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(255, 0, 110, 0.12));
+            padding: 28px;
+            border-radius: 26px;
+            margin-bottom: 36px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            font-weight: 800;
+            color: #00d4ff;
+            font-size: 1.3em;
+            letter-spacing: 0.5px;
+        }
+
+        .user-info .separator {
+            margin: 0 16px;
+            opacity: 0.8;
+            color: #ff006e;
         }
 
         .results-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+            align-items: stretch;
         }
 
         .result-card {
-            background: #f9fbff;
-            padding: 24px;
-            border-radius: 20px;
-            box-shadow: 0 18px 40px rgba(72, 103, 150, 0.08);
-            border: 1px solid rgba(148, 167, 194, 0.2);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(255, 0, 110, 0.15));
+            padding: 36px 28px;
+            border-radius: 32px;
+            box-shadow: 0 28px 100px rgba(0, 212, 255, 0.25), inset 0 1px 10px rgba(255,255,255,0.5), 0 0 50px rgba(255, 0, 110, 0.15);
+            border: 2.5px solid rgba(0, 212, 255, 0.35);
             text-align: center;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(20px);
+        }
+
+        .result-card:hover {
+            transform: translateY(-16px) scale(1.05);
+            box-shadow: 0 40px 140px rgba(0, 212, 255, 0.45), inset 0 1px 15px rgba(255,255,255,0.6), 0 0 80px rgba(255, 0, 110, 0.3);
+            border-color: rgba(0, 212, 255, 0.65);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(255, 0, 110, 0.22));
+        }
+
+        .result-label {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-top: 20px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            opacity: 0.95;
         }
 
         .result-value {
-            font-size: 2.4em;
-            font-weight: 900;
-            color: #1f3651;
-            margin: 18px 0;
+            font-size: 3.1em;
+            font-weight: 950;
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0 0 0;
+            letter-spacing: -1.5px;
+            display: block;
         }
 
         .bubble-pressure {
             grid-column: span 2;
-            background: linear-gradient(135deg, rgba(96, 135, 218, 0.92), rgba(125, 186, 255, 0.22));
-            color: #08356f;
-            border-top-color: rgba(48, 108, 196, 0.9);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(255, 0, 110, 0.25));
+            border: 3px solid rgba(0, 212, 255, 0.5);
+            box-shadow: 0 40px 150px rgba(0, 212, 255, 0.4), inset 0 1px 15px rgba(255,255,255,0.6), 0 0 100px rgba(255, 0, 110, 0.25);
+            position: relative;
+        }
+
+        .bubble-pressure::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 0, 110, 0.15), transparent);
+            border-radius: 32px;
         }
 
         .bubble-pressure .result-value {
-            font-size: 2.7em;
-            color: #0f2a55;
+            font-size: 3.6em;
+            background: linear-gradient(135deg, #00d4ff 0%, #ff006e 50%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bubble-pressure .result-label {
+            position: relative;
+            z-index: 2;
+            font-size: 1.05em;
         }
 
         .verification {
             text-align: center;
-            padding: 22px;
-            background: rgba(255, 255, 255, 0.94);
-            border-radius: 18px;
-            border: 1px solid rgba(136, 156, 183, 0.2);
+            padding: 28px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(255, 0, 110, 0.1));
+            border-radius: 24px;
+            border: 2px solid rgba(0, 212, 255, 0.25);
         }
 
         .success {
-            color: #1a745a;
-            font-weight: bold;
+            color: #1a7f4d;
+            font-weight: 900;
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
         }
 
         .error {
-            color: #b24444;
-            font-weight: bold;
+            color: #c41e3a;
+            font-weight: 900;
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 900px) {
@@ -301,10 +391,15 @@ html = """
             .form-grid,
             .results-grid {
                 grid-template-columns: 1fr;
+                gap: 18px;
             }
             
             .bubble-pressure {
                 grid-column: span 1;
+            }
+
+            .result-card {
+                padding: 32px 24px;
             }
         }
     </style>
@@ -314,7 +409,6 @@ html = """
         <div class="form-panel">
             <h1>🧪 Calculateur de Pression de Bulle</h1>
             <div class="subtitle">Procédés et Ingénierie Chimique</div>
-            <div class="badge">1ère Année - Excellence Académique</div>
 
             <form method="POST">
                 <div class="form-section">
@@ -371,8 +465,7 @@ html = """
                 <h2>📊 Résultats du Calcul</h2>
                 
                 <div class="user-info">
-                    <strong>Projet:</strong> {{ result.nom_projet }} | 
-                    <strong>Chercheur:</strong> {{ result.nom }}
+                    <strong>Projet:</strong> {{ result.nom_projet }} <span class="separator">•</span> {{ result.nom }}
                 </div>
                 
                 <div class="results-grid">
